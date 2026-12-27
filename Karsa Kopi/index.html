@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6F1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Karsa Kopi" />
+  <title>Karsa Kopi — Kopi Spesialti Sangrai Segar Nusantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="tailwind.config.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased selection:bg-caramel/20 selection:text-espresso overflow-x-hidden">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-8 h-8 rounded-full bg-espresso text-cream flex items-center justify-center">
+          <i data-lucide="coffee" class="w-4 h-4"></i>
+        </span>
+        <span class="font-editorial text-xl font-semibold tracking-tight text-espresso">Karsa Kopi</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-roast/80">
+        <a href="#koleksi" class="hover:text-caramel transition-colors whitespace-nowrap">Koleksi</a>
+        <a href="#keunggulan" class="hover:text-caramel transition-colors whitespace-nowrap">Keunggulan</a>
+        <a href="#kalkulator" class="hover:text-caramel transition-colors whitespace-nowrap">Panduan Seduh</a>
+        <a href="#langganan" class="hover:text-caramel transition-colors whitespace-nowrap">Langganan</a>
+        <a href="#faq" class="hover:text-caramel transition-colors whitespace-nowrap">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="cart-open-btn" type="button" aria-label="Buka keranjang belanja"
+          class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-roast transition-colors">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Keranjang</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-caramel text-white text-xs font-semibold">0</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-espresso/15 text-espresso hover:bg-linen transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-espresso/10 bg-cream">
+      <nav class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-3 text-sm font-medium text-roast">
+        <a href="#koleksi" class="mobile-nav-link py-1.5 hover:text-caramel">Koleksi</a>
+        <a href="#keunggulan" class="mobile-nav-link py-1.5 hover:text-caramel">Keunggulan</a>
+        <a href="#kalkulator" class="mobile-nav-link py-1.5 hover:text-caramel">Panduan Seduh</a>
+        <a href="#langganan" class="mobile-nav-link py-1.5 hover:text-caramel">Langganan</a>
+        <a href="#faq" class="mobile-nav-link py-1.5 hover:text-caramel">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="beranda" class="relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-linen border border-espresso/10 text-xs font-medium text-roast">
+              <span class="w-2 h-2 rounded-full bg-caramel"></span>
+              <span>Batch sangrai minggu ini · Segar dari Jawa Barat &amp; Aceh</span>
+            </div>
+
+            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] font-semibold tracking-tight text-espresso">
+              Seduhan jujur dari kebun tinggi <span class="italic text-caramel">Nusantara</span>.
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+              Biji kopi single-origin pilihan petani lokal yang disangrai dalam batch kecil setiap pekan, hadir dalam kemasan biji segar maupun botol cold brew siap minum.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#koleksi"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-espresso text-cream text-sm font-semibold hover:bg-roast transition-colors shadow-sm">
+                <span>Lihat Koleksi</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#langganan"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-transparent border border-espresso/20 text-espresso text-sm font-semibold hover:bg-linen transition-colors">
+                <span>Paket Langganan</span>
+              </a>
+            </div>
+
+            <div class="pt-4 grid grid-cols-3 gap-4 border-t border-espresso/10 max-w-lg">
+              <div>
+                <p class="font-editorial text-2xl font-semibold text-espresso">48 jam</p>
+                <p class="text-xs text-muted mt-0.5">Maksimal jeda pasca-sangrai</p>
+              </div>
+              <div>
+                <p class="font-editorial text-2xl font-semibold text-espresso">100%</p>
+                <p class="text-xs text-muted mt-0.5">Arabika single origin</p>
+              </div>
+              <div>
+                <p class="font-editorial text-2xl font-semibold text-espresso">4,9/5</p>
+                <p class="text-xs text-muted mt-0.5">Rating pelanggan tetap</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-3xl overflow-hidden shadow-xl border border-espresso/10 bg-linen">
+              <img src="assets/hero-pour-over.jpg"
+                alt="Seduhan pour-over Karsa Kopi dalam cangkir keramik hangat di atas meja batu"
+                class="w-full h-auto aspect-[16/10] object-cover" />
+            </div>
+
+            <!-- Floating batch badge -->
+            <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 bg-white/95 backdrop-blur-sm border border-espresso/10 rounded-2xl p-4 shadow-lg flex items-center gap-3.5 max-w-xs">
+              <div class="w-10 h-10 rounded-xl bg-caramel/15 text-caramel flex items-center justify-center shrink-0">
+                <i data-lucide="flame" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-medium text-muted">Roast Profile Populer</p>
+                <p class="text-sm font-semibold text-espresso">Medium Roast · Karamel &amp; Kakao</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keunggulan -->
+    <section id="keunggulan" class="py-16 sm:py-20 bg-linen/70 border-y border-espresso/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <p class="text-xs font-semibold uppercase tracking-widest text-caramel mb-2">Mengapa Karsa Kopi</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso leading-tight">
+            Dirancang untuk rasa yang bersih, konsisten, dan mudah diseduh di rumah.
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="bg-cream rounded-2xl p-6 border border-espresso/10 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-espresso text-cream flex items-center justify-center mb-4">
+              <i data-lucide="sprout" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-espresso mb-2">Asal Kebun Transparan</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Setiap kemasan mencantumkan nama daerah panen, ketinggian kebun, varietas, dan proses pascapanen langsung dari mitra petani.
+            </p>
+          </article>
+
+          <article class="bg-cream rounded-2xl p-6 border border-espresso/10 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-espresso text-cream flex items-center justify-center mb-4">
+              <i data-lucide="timer" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-espresso mb-2">Sangrai Mikro Tiap Pekan</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Kami tidak menimbun stok lama. Kopi disangrai sesuai pesanan agar aroma bunga, cokelat, dan buah alaminya tetap hidup saat dibuka.
+            </p>
+          </article>
+
+          <article class="bg-cream rounded-2xl p-6 border border-espresso/10 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-espresso text-cream flex items-center justify-center mb-4">
+              <i data-lucide="package-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-espresso mb-2">Gratis Pilih Ukuran Giling</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Tersedia dalam bentuk biji utuh maupun giling kasar, sedang, atau halus sesuai alat seduh favorit Anda tanpa biaya tambahan.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Koleksi Produk -->
+    <section id="koleksi" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-caramel mb-2">Koleksi Pilihan</p>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso">
+              Temukan teman seduh harianmu
+            </h2>
+          </div>
+
+          <!-- Filter pills -->
+          <div id="filter-bar" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori produk">
+            <button type="button" data-category="semua" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-espresso text-cream transition-colors">Semua</button>
+            <button type="button" data-category="biji" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-linen text-roast hover:bg-espresso/10 transition-colors">Biji Kopi</button>
+            <button type="button" data-category="coldbrew" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-linen text-roast hover:bg-espresso/10 transition-colors">Cold Brew</button>
+            <button type="button" data-category="alat" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-linen text-roast hover:bg-espresso/10 transition-colors">Alat Seduh</button>
+          </div>
+        </div>
+
+        <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Kalkulator Rasio Seduh -->
+    <section id="kalkulator" class="py-16 sm:py-20 bg-espresso text-cream">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-caramel">Panduan Seduh Interaktif</p>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold leading-tight">
+              Takaran pas tanpa menebak-nebak.
+            </h2>
+            <p class="text-sm sm:text-base text-cream/75 leading-relaxed">
+              Pilih metode seduh dan jumlah cangkir yang ingin dibuat. Kalkulator ini menghitung rasio kopi, air, suhu, serta durasi ekstraksi ideal agar rasanya selalu seimbang.
+            </p>
+            <div class="rounded-2xl overflow-hidden border border-white/10 mt-6 hidden lg:block">
+              <img src="assets/kettle-v60.jpg"
+                alt="Menuang air panas ke dripper V60 dengan teko leher angsa"
+                class="w-full h-auto aspect-[4/3] object-cover" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-cream/70 mb-3">1. Pilih Metode Seduh</label>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <button type="button" data-method="v60" class="method-btn py-2.5 px-3 rounded-xl text-sm font-semibold bg-caramel text-white transition-colors">Pour-Over V60</button>
+                  <button type="button" data-method="frenchpress" class="method-btn py-2.5 px-3 rounded-xl text-sm font-semibold bg-white/10 text-cream/85 hover:bg-white/20 transition-colors">French Press</button>
+                  <button type="button" data-method="coldbrew" class="method-btn py-2.5 px-3 rounded-xl text-sm font-semibold bg-white/10 text-cream/85 hover:bg-white/20 transition-colors">Cold Brew</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="cup-slider" class="text-xs font-semibold uppercase tracking-wider text-cream/70">2. Jumlah Sajian</label>
+                  <span id="cup-label" class="text-sm font-semibold text-caramel">2 cangkir</span>
+                </div>
+                <input id="cup-slider" type="range" min="1" max="4" step="1" value="2"
+                  class="w-full accent-caramel cursor-pointer h-2 bg-white/15 rounded-lg" />
+                <div class="flex justify-between text-xs text-cream/50 mt-1.5">
+                  <span>1</span>
+                  <span>2</span>
+                  <span>3</span>
+                  <span>4</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                <div class="bg-white/10 rounded-2xl p-4">
+                  <p class="text-xs text-cream/65">Kopi Bubuk</p>
+                  <p id="calc-coffee" class="font-editorial text-2xl font-semibold text-white mt-1">24 g</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-4">
+                  <p class="text-xs text-cream/65">Total Air</p>
+                  <p id="calc-water" class="font-editorial text-2xl font-semibold text-white mt-1">360 ml</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-4">
+                  <p class="text-xs text-cream/65">Suhu Air</p>
+                  <p id="calc-temp" class="font-editorial text-2xl font-semibold text-white mt-1">92°C</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-4">
+                  <p class="text-xs text-cream/65">Waktu Seduh</p>
+                  <p id="calc-time" class="font-editorial text-2xl font-semibold text-white mt-1">2:45</p>
+                </div>
+              </div>
+
+              <div class="bg-caramel/15 border border-caramel/30 rounded-2xl p-4 flex items-start gap-3">
+                <i data-lucide="lightbulb" class="w-5 h-5 text-caramel shrink-0 mt-0.5"></i>
+                <p id="calc-tip" class="text-sm text-cream/90 leading-relaxed">
+                  Gunakan gilingan sedang (mirip garam laut). Tuang 48 ml air pertama untuk blooming selama 35 detik sebelum melanjutkan tuangan melingkar perlahan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paket Langganan -->
+    <section id="langganan" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-linen border border-espresso/10 p-6 sm:p-10 lg:p-12">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <p class="text-xs font-semibold uppercase tracking-widest text-caramel">Langganan Fleksibel</p>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso leading-tight">
+                Tidak perlu lagi kehabisan kopi segar di pagi hari.
+              </h2>
+              <p class="text-sm sm:text-base text-muted leading-relaxed max-w-xl">
+                Kami kirimkan dua kemasan 250g pilihan roaster langsung ke alamatmu. Bebas jeda, ganti profil rasa, atau berhenti kapan saja tanpa biaya penalti.
+              </p>
+
+              <div class="inline-flex items-center p-1 rounded-full bg-cream border border-espresso/10 mt-2">
+                <button type="button" id="sub-biweekly-btn" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-cream transition-colors">Tiap 2 Minggu</button>
+                <button type="button" id="sub-monthly-btn" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-roast hover:text-espresso transition-colors">Bulanan (Hemat 15%)</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm space-y-5">
+              <div class="flex items-baseline justify-between gap-2">
+                <div>
+                  <p class="text-sm font-semibold text-espresso">Karsa House Box</p>
+                  <p id="sub-subtitle" class="text-xs text-muted mt-0.5">2 × 250g biji segar · Kirim tiap 2 minggu</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-caramel/15 text-caramel text-xs font-semibold whitespace-nowrap">Populer</span>
+              </div>
+
+              <div class="flex items-baseline gap-2">
+                <span id="sub-price" class="font-editorial text-3xl font-semibold text-espresso">Rp179.000</span>
+                <span class="text-sm text-muted">/ pengiriman</span>
+              </div>
+
+              <ul class="space-y-2.5 text-sm text-roast">
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-caramel shrink-0"></i>Gratis ongkir wilayah Jawa &amp; Bali</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-caramel shrink-0"></i>Bebas pilih biji utuh atau ukuran giling</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-caramel shrink-0"></i>Kartu resep seduh baru di setiap kotak</li>
+              </ul>
+
+              <button type="button" id="sub-add-btn"
+                class="w-full py-3 rounded-full bg-caramel text-white text-sm font-semibold hover:bg-caramel-dark transition-colors">
+                Tambah Langganan ke Keranjang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section class="pb-16 sm:pb-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-caramel mb-2">Kata Mereka</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso">Dipercaya di dapur rumah &amp; meja kerja</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <figure class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm flex flex-col justify-between gap-5">
+            <p class="text-sm text-roast leading-relaxed">
+              “Aroma Priangan Classic benar-benar wangi saat bungkusnya dibuka. Rasanya lembut dengan aftertaste karamel yang pas, tidak bikin perih di lambung.”
+            </p>
+            <figcaption class="flex items-center gap-3 pt-3 border-t border-espresso/10">
+              <span class="w-9 h-9 rounded-full bg-linen text-espresso text-xs font-bold flex items-center justify-center">DP</span>
+              <div>
+                <p class="text-sm font-semibold text-espresso">Dina Pratama</p>
+                <p class="text-xs text-muted">Bandung · Pelanggan sejak 2025</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm flex flex-col justify-between gap-5">
+            <p class="text-sm text-roast leading-relaxed">
+              “Cold Brew Amber jadi penyelamat setiap sore kerja dari rumah. Tinggal tuang ke es batu, rasanya bersih seperti beli di kedai kopi spesialti.”
+            </p>
+            <figcaption class="flex items-center gap-3 pt-3 border-t border-espresso/10">
+              <span class="w-9 h-9 rounded-full bg-linen text-espresso text-xs font-bold flex items-center justify-center">RF</span>
+              <div>
+                <p class="text-sm font-semibold text-espresso">Raka Firmansyah</p>
+                <p class="text-xs text-muted">Jakarta Selatan · Cold Brew Lover</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm flex flex-col justify-between gap-5">
+            <p class="text-sm text-roast leading-relaxed">
+              “Baru belajar pour-over pakai set V60 dari Karsa. Kartu panduan seduh dan kalkulator takarannya bikin hasil seduhan pagi selalu konsisten enak.”
+            </p>
+            <figcaption class="flex items-center gap-3 pt-3 border-t border-espresso/10">
+              <span class="w-9 h-9 rounded-full bg-linen text-espresso text-xs font-bold flex items-center justify-center">NW</span>
+              <div>
+                <p class="text-sm font-semibold text-espresso">Nadia Wijaya</p>
+                <p class="text-xs text-muted">Surabaya · Home Brewer</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 sm:py-20 bg-linen/60 border-t border-espresso/10">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-caramel mb-2">Pertanyaan Umum</p>
+          <h2 class="font-editorial text-3xl font-semibold text-espresso">Hal yang sering ditanyakan</h2>
+        </div>
+
+        <div class="space-y-3" id="faq-list">
+          <div class="accordion-item bg-white rounded-2xl border border-espresso/10 overflow-hidden">
+            <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-espresso">
+              <span>Berapa lama kopi sangrai Karsa tetap segar?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-4 h-4 text-muted shrink-0"></i>
+            </button>
+            <div class="accordion-content">
+              <p class="px-6 pb-5 text-sm text-muted leading-relaxed">
+                Untuk aroma dan rasa paling optimal, nikmati biji kopi dalam 4–6 minggu sejak tanggal sangrai. Simpan di wadah kedap udara pada suhu ruang dan jauh dari sinar matahari langsung.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-white rounded-2xl border border-espresso/10 overflow-hidden">
+            <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-espresso">
+              <span>Apakah bisa pesan dalam bentuk bubuk?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-4 h-4 text-muted shrink-0"></i>
+            </button>
+            <div class="accordion-content">
+              <p class="px-6 pb-5 text-sm text-muted leading-relaxed">
+                Tentu bisa. Anda dapat memilih gilingan halus (espresso/tubruk), sedang (V60/Kalita), atau kasar (French Press/cold brew) saat proses konfirmasi pesanan tanpa tambahan biaya.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-white rounded-2xl border border-espresso/10 overflow-hidden">
+            <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-espresso">
+              <span>Bagaimana cara penyimpanan Cold Brew botol?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-4 h-4 text-muted shrink-0"></i>
+            </button>
+            <div class="accordion-content">
+              <p class="px-6 pb-5 text-sm text-muted leading-relaxed">
+                Simpan selalu di dalam kulkas (2–5°C). Cold Brew Amber tahan hingga 10 hari sebelum segel dibuka, sedangkan varian Susu Aren paling nikmat diminum dalam 4 hari.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-white rounded-2xl border border-espresso/10 overflow-hidden">
+            <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-espresso">
+              <span>Apakah melayani pengiriman luar Jawa?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-4 h-4 text-muted shrink-0"></i>
+            </button>
+            <div class="accordion-content">
+              <p class="px-6 pb-5 text-sm text-muted leading-relaxed">
+                Biji kopi dan alat seduh dikirim ke seluruh Indonesia. Khusus botol Cold Brew saat ini melayani pengiriman instan atau sameday untuk area Jabodetabek, Bandung, dan sekitarnya agar kualitas tetap dingin.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-espresso text-cream/80 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-caramel text-white flex items-center justify-center">
+              <i data-lucide="coffee" class="w-4 h-4"></i>
+            </span>
+            <span class="font-editorial text-xl font-semibold text-white">Karsa Kopi</span>
+          </div>
+          <p class="text-sm text-cream/65 leading-relaxed max-w-sm">
+            Ruang sangrai independen yang merayakan hasil panen petani kopi lokal dengan rasa jujur, bersih, dan mudah dinikmati setiap hari.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-white">Navigasi</p>
+          <ul class="space-y-2 text-sm text-cream/65">
+            <li><a href="#koleksi" class="hover:text-white transition-colors">Koleksi Produk</a></li>
+            <li><a href="#keunggulan" class="hover:text-white transition-colors">Keunggulan</a></li>
+            <li><a href="#kalkulator" class="hover:text-white transition-colors">Panduan Seduh</a></li>
+            <li><a href="#langganan" class="hover:text-white transition-colors">Paket Langganan</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-white">Info Batch &amp; Promo</p>
+          <p class="text-sm text-cream/65">Daftar untuk mendapat kabar panen musiman dan voucher 10% pembelian pertama.</p>
+          <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2 pt-1">
+            <input id="newsletter-email" type="email" required placeholder="nama@email.com"
+              class="flex-1 px-4 py-2.5 rounded-full bg-white/10 border border-white/15 text-sm text-white placeholder:text-cream/40 focus:outline-none focus:border-caramel" />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-caramel text-white text-sm font-semibold hover:bg-caramel-dark transition-colors shrink-0">
+              Daftar
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/50">
+        <p>© 2026 Karsa Kopi Roasters. Seluruh hak cipta dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cart-backdrop" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs"></div>
+  <aside id="cart-drawer" aria-label="Keranjang belanja"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 py-5 border-b border-espresso/10 flex items-center justify-between">
+      <div>
+        <h2 class="font-editorial text-xl font-semibold text-espresso">Keranjang Kamu</h2>
+        <p id="cart-count-text" class="text-xs text-muted mt-0.5">0 item dipilih</p>
+      </div>
+      <button id="cart-close-btn" type="button" aria-label="Tutup keranjang"
+        class="w-9 h-9 rounded-full hover:bg-linen flex items-center justify-center text-espresso transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Free shipping progress -->
+    <div class="px-6 py-3 bg-linen/70 border-b border-espresso/10">
+      <p id="shipping-text" class="text-xs text-roast font-medium mb-1.5">Tambah Rp200.000 lagi untuk gratis ongkir</p>
+      <div class="w-full h-1.5 bg-espresso/10 rounded-full overflow-hidden">
+        <div id="shipping-bar" class="h-full bg-caramel rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+      <!-- Dynamic cart items -->
+    </div>
+
+    <div class="p-6 border-t border-espresso/10 bg-white space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-muted">Subtotal</span>
+        <span id="cart-subtotal" class="font-semibold text-lg text-espresso">Rp0</span>
+      </div>
+      <button id="checkout-btn" type="button" disabled
+        class="w-full py-3 rounded-full bg-espresso text-cream text-sm font-semibold hover:bg-roast transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+        Lanjut ke Konfirmasi Pesanan
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout & Bank/E-Wallet Payment Modal -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-black/55 backdrop-blur-xs overflow-y-auto">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-5 sm:p-7 border border-espresso/10 shadow-2xl space-y-5 my-auto max-h-[92dvh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-caramel/15 text-caramel flex items-center justify-center shrink-0">
+            <i data-lucide="wallet" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-editorial text-2xl font-semibold text-espresso leading-tight">Metode Pembayaran</h3>
+            <p id="modal-order-id" class="text-xs text-muted mt-0.5">Order #KK-0000</p>
+          </div>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Tutup modal" class="text-muted hover:text-espresso p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Ringkasan Pesanan & Total -->
+      <div class="bg-white rounded-2xl p-4 border border-espresso/10 space-y-2.5">
+        <div id="modal-order-items" class="space-y-1.5 text-xs text-roast max-h-28 overflow-y-auto">
+          <!-- Diisi otomatis oleh JS -->
+        </div>
+        <div class="pt-2.5 border-t border-espresso/10 flex items-center justify-between">
+          <span class="text-sm text-muted">Total Pembayaran</span>
+          <div class="flex items-center gap-2">
+            <strong id="modal-total" class="text-lg font-bold text-espresso">Rp0</strong>
+            <button id="copy-total-btn" type="button" aria-label="Salin nominal"
+              class="p-1.5 rounded-lg bg-linen text-roast hover:bg-espresso/10 transition-colors" title="Salin nominal">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pilih Kategori: Bank / E-Wallet -->
+      <div class="space-y-3">
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-linen border border-espresso/10">
+          <button type="button" id="pay-tab-bank" class="py-2 rounded-lg text-xs font-semibold bg-espresso text-cream transition-colors">Transfer Bank</button>
+          <button type="button" id="pay-tab-ewallet" class="py-2 rounded-lg text-xs font-semibold text-roast hover:text-espresso transition-colors">E-Wallet</button>
+        </div>
+
+        <!-- Daftar Provider (diisi otomatis oleh JS) -->
+        <div id="payment-options" class="grid grid-cols-3 gap-2"></div>
+
+        <!-- Detail Nomor Tujuan -->
+        <div class="bg-white rounded-2xl p-4 border border-espresso/10 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="pay-provider-label" class="text-xs font-semibold text-caramel">Transfer Bank · BCA</span>
+            <span id="pay-holder" class="text-[11px] text-muted truncate">a.n. Karsa Kopi</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <p id="pay-account-number" class="text-lg font-bold tracking-wide text-espresso select-all">1234567890</p>
+            <button id="copy-account-btn" type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-linen text-espresso text-xs font-semibold hover:bg-espresso/10 transition-colors shrink-0">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Salin</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-muted leading-relaxed pt-1">
+            Transfer sesuai total tagihan di atas, lalu simpan screenshot (SS) bukti transfer Anda.
+          </p>
+        </div>
+      </div>
+
+      <!-- Nama Pemesan -->
+      <div>
+        <label for="customer-name" class="block text-xs font-semibold text-roast mb-1.5">Nama Pemesan</label>
+        <input id="customer-name" type="text" placeholder="Contoh: Budi Santoso"
+          class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:border-caramel" />
+      </div>
+
+      <!-- Tombol Aksi -->
+      <div class="space-y-2.5">
+        <p class="text-[11px] text-muted flex items-start gap-1.5 leading-relaxed">
+          <i data-lucide="info" class="w-3.5 h-3.5 text-caramel shrink-0 mt-0.5"></i>
+          <span>Setelah klik tombol di bawah, WhatsApp akan terbuka dengan rincian pesanan &amp; metode pembayaran. Lampirkan <strong>SS bukti transfer</strong> di chat tersebut.</span>
+        </p>
+
+        <a id="wa-confirm-btn" href="#" target="_blank" rel="noopener noreferrer"
+          class="w-full py-3 rounded-full bg-[#25D366] text-white text-sm font-semibold hover:bg-[#1FB858] transition-colors inline-flex items-center justify-center gap-2 shadow-sm">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Sudah Bayar · Kirim Bukti ke WA</span>
+        </a>
+
+        <button id="modal-done-btna" type="button"
+          class="w-full py-2.5 rounded-full bg-espresso/5 border border-espresso/15 text-espresso text-xs font-semibold hover:bg-linen transition-colors">
+          Selesai &amp; Kosongkan Keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
