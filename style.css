@@ -1055,3 +1055,22 @@ header {
     font-size: 0.8rem;
   }
 }
+
+/* Perbaikan posisi tombol keranjang & scroll-to-top khusus mobile */
+@media (max-width: 767px) {
+  #floating-cart-btn {
+    right: 16px !important;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 10px 14px !important;
+    font-size: 13px !important;
+    z-index: 45;
+  }
+
+  #scroll-top-btn {
+    right: 16px !important;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+    width: 40px !important;
+    height: 40px !important;
+    z-index: 44;
+  }
+}
